@@ -24,8 +24,8 @@ services:
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
 
   postgres:
-    image: postgres:16-alpine
-    container_name: postgres
+    image: postgres:16
+    container_name: postgres-1
     environment:
       POSTGRES_DB: notificationsdb
       POSTGRES_USER: bank
@@ -46,9 +46,11 @@ services:
       SERVER_PORT: 8081
       SPRING_PROFILES_ACTIVE: docker
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/notificationsdb
-      SPRING_DATASOURCE_USERNAME: bank
-      SPRING_DATASOURCE_PASSWORD: bank
+      DB_HOST: postgres
+      DB_PORT: 5433
+      DB_NAME: notificationsdb
+      DB_USER: bank
+      DB_PASSWORD: bank
     depends_on:
       - kafka
       - postgres
